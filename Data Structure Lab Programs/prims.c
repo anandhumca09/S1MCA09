@@ -35,3 +35,52 @@ cost[a][b] = cost[b][a] = 999;
 }
 printf("\n Minimun cost=%d", mincost);
 }
+
+
+//simplified code
+#include <stdio.h>
+int main()
+{
+    int n, cost[10][10], visited[10] = {0};
+    int i, j, min, a, b, mincost = 0, ne = 1;
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+    printf("Enter adjacency matrix:\n");
+    for(i = 1; i <= n; i++)
+    {
+        for(j = 1; j <= n; j++)
+        {
+            scanf("%d", &cost[i][j]);
+
+            if(cost[i][j] == 0)
+                cost[i][j] = 999;
+        }
+    }
+    visited[1] = 1;
+    while(ne < n)
+    {
+        min = 999;
+        for(i = 1; i <= n; i++)
+        {
+            for(j = 1; j <= n; j++)
+            {
+                if(visited[i] == 1 && visited[j] == 0 &&
+                   cost[i][j] < min)
+                {
+                    min = cost[i][j];
+                    a = i;
+                    b = j;
+                }
+            }
+        }
+
+        printf("Edge %d: (%d %d) cost: %d\n", ne, a, b, min);
+        mincost = mincost + min;
+        visited[b] = 1;
+        cost[a][b] = 999;
+        cost[b][a] = 999;
+        ne++;
+    }
+    printf("Minimum cost = %d\n", mincost);
+    return 0;
+}
