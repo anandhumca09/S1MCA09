@@ -41,3 +41,55 @@ dfs_non_recursive(adj,start,n);
 return 0;
 }
 
+
+//simplified code
+
+#include <stdio.h>
+
+int adj[10][10], visited[10] = {0};
+int stack[100], top = -1;
+int n;
+
+void dfs(int start)
+{
+    int i, current;
+
+    stack[++top] = start;
+    visited[start] = 1;
+
+    while(top != -1)
+    {
+        current = stack[top--];
+        printf("%d ", current);
+
+        for(i = n-1; i >= 0; i--)
+        {
+            if(adj[current][i] == 1 && visited[i] == 0)
+            {
+                stack[++top] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int i, j, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+
+    for(i = 0; i < n; i++)
+        for(j = 0; j < n; j++)
+            scanf("%d", &adj[i][j]);
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    dfs(start);
+
+    return 0;
+}
